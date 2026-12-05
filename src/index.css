@@ -1,0 +1,295 @@
+import :-webkit-any body {
+  margin: 0;
+}
+
+.title {
+  background-color: #686D76;
+  height: 120px;
+  position: absolute;
+  width: 100%;
+  font-size: 25px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+h1 {
+  color: #EEEEEEEE;
+}
+
+.ebuttons {
+  position: relative;
+  top: 120px;
+  height: 50px;
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  background-color: #373A40;
+}
+
+.ebuttons button {
+  margin-left: 50px;
+  border: none;
+  color: #DC5F00;
+  font-size: 17px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  border-radius: 10px;
+  background-color: #EEEEEEEE;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+.canvas {
+  position: relative;
+  top: 150px;
+}
+
+.cropdiv {
+  position: relative;
+  top: 130px;
+}
+#download-btn{
+  margin-top: 20px;
+  width: 200px;
+  height: 35px;
+}
+#fileInput {
+  font-size: 25px;
+  width: 400px;
+  font-weight: 900;
+}
+
+.sidediv button {
+  width: 200px;
+  height: 30px;
+  border-radius: 10px;
+  color: #DC5F00;
+  font-size: medium;
+}
+
+.sidediv {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: #686D76;
+  top: -10px;
+  height: 140%;
+  width: 400px;
+}
+
+#ICC {
+  position: relative;
+  left: 200px;
+}
+
+.slider {
+  width: 350px;
+}
+
+label {
+  background-color: antiquewhite;
+  color: #DC5F00;
+  font-weight: 800;
+  border-radius: 10px;
+  padding-left: 30px;
+  padding-right: 30px;
+  height: 30px;
+  font-size: 20px;
+  margin-top: 0px;
+}
+
+.slider {
+  -webkit-appearance: none;
+  width: 350px;
+  height: 5px;
+  border-radius: 10px;
+  background: #d3d3d3;
+  outline: none;
+  opacity: 0.7;
+  -webkit-transition: .2s;
+  transition: opacity .2s;
+}
+
+.slider:hover {
+  opacity: 1;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #373A40;
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #373A40;
+  cursor: pointer;
+}
+
+.sidediv div button {
+  width: 80px;
+  background-color: antiquewhite;
+  color: #DC5F00;
+  font-weight: 580;
+  border-radius: 10px;
+}
+
+.sidediv div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+#colorPicker {
+  width: 100px;
+  height: 40px;
+  border-radius: 10px;
+  border-radius: none;
+}
+
+#seconddiv {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 150px;
+}
+
+#slider {
+  -webkit-appearance: none;
+  width: 200px;
+  height: 5px;
+  color: #373A40;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-left: 10px;
+  background: #d3d3d3;
+  outline: none;
+  opacity: 0.7;
+  -webkit-transition: .2s;
+  transition: opacity .2s;
+}
+
+.brushlabel {
+  width: 105px;
+  height: 25px;
+  font-size: larger;
+  padding-left: 4px;
+}
+
+#canvasInput {
+  height: 30px;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+#canvasInputt {
+  height: 20px;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+#seconddivv {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 90px;
+}
+
+#seconddivv1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 120px;
+}
+
+#seconddivv2 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 180px;
+}
+
+
+#select{
+  width:150px;
+  height:30px;
+  border-radius: 10px;
+  margin-left: 20px;
+}
+
+@media screen and (max-width: 800px) {
+  .sidediv {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    background-color: #686D76;
+    top: 365px;
+    height: 150%;
+    width: 350px;
+
+  }
+
+  #ICC {
+    width: 350px;
+    height: 350px;
+    left: 0px;
+  }
+
+  .sidediv div button {
+    width: 70px;
+    background-color: antiquewhite;
+    color: #DC5F00;
+    font-weight: 400;
+    border-radius: 10px;
+  }
+
+  #slider {
+    -webkit-appearance: none;
+    width: 170px;
+    height: 5px;
+    color: #373A40;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-left: 10px;
+    background: #d3d3d3;
+    outline: none;
+    opacity: 0.7;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+  }
+
+  .slider {
+    -webkit-appearance: none;
+    width: 330px;
+    height: 5px;
+    border-radius: 10px;
+    background: #d3d3d3;
+    outline: none;
+    opacity: 0.7;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+  }
+
+  .canvas {
+    position: relative;
+    top: 150px;
+    left: 0px;
+  }
+  #fileInput {
+  font-size: 25px;
+  width: 250px;
+  font-weight: 700;
+}
+}
