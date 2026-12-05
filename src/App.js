@@ -1,7 +1,7 @@
 import './App.css';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { readFile, setNewBitmapSource } from './feachers/auth/mainstore';
+import { readFile, setNewBitmapSource } from "./features/auth/imageitem";;
 import Cropimg from './cropimg';
 import Mainimg from './mainimage';
 import Adjust from './adjust';

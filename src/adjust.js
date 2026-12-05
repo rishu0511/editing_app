@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { setNewBitmapSource } from "./feachers/auth/mainstore";
+import { setNewBitmapSource } from "./features/auth/imageitem";
 export default function Adjust() {
   const canvasRef = useRef(null);
   const dispatch = useDispatch()

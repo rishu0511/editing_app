@@ -1,8 +1,8 @@
 import events from "inquirer/lib/utils/events";
 import { useRef, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setbufferurl } from "./feachers/auth/mainstore";
-import { setNewBitmapSource } from "./feachers/auth/mainstore";
+import { setbufferurl } from "./features/auth/imageitem";;
+import { setNewBitmapSource } from "./features/auth/imageitem";;
 export default function Mosaic() {
     const canvasRef = useRef(null);
     const dispatch = useDispatch()

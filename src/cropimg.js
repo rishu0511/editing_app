@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { addurl, setNewBitmapSource } from './feachers/auth/mainstore';
+import { addurl, setNewBitmapSource } from "./features/auth/imageitem";;
 import { readFile } from './feachers/auth/mainstore';
 export default function Cropimg(props) {
     const canvasRef = useRef(null);

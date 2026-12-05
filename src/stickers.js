@@ -1,7 +1,7 @@
 import events from "inquirer/lib/utils/events";
 import { useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { setNewBitmapSource } from "./feachers/auth/mainstore";
+import { setNewBitmapSource } from "./features/auth/imageitem";;
 export default function Stickers() {
     const canvasRef = useRef(null);
     const dispatch=useDispatch()
