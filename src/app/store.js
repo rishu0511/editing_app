@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import changeitem from "../feachers/auth/mainstore.js";
+import changeitem from "../features/auth/imageitem.js";
 
 
 const store = configureStore({
