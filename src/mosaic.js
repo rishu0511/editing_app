@@ -1,4 +1,4 @@
-import events from "inquirer/lib/utils/events";
+
 import { useRef, useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setNewBitmapSource } from "./features/auth/imageitem";

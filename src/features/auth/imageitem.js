@@ -1,5 +1,4 @@
 import {createSlice} from "@reduxjs/toolkit";
-import { createAsyncThunk } from '@reduxjs/toolkit';
 const initialState = {status:"idle",entities:{
     imageUrl:null,imagesrcurl:null
 }}
