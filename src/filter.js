@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setNewBitmapSource } from"./features/auth/imageitem";;
+import { setNewBitmapSource } from "./features/auth/imageitem";
 export default function Filters() {
     const canvasRef = useRef(null);
     const dispatch = useDispatch()
