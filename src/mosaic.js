@@ -129,7 +129,7 @@ export default function Mosaic() {
         const ratix = width / (350 / R1)
         const ratiy = height / (350 * R2)
         // 1. When mouse button is pressed down
-        canvas.addEventListener('mousedown', (e) => {
+        canvas.addEventListener('pointerdown', (e) => {
             isDrawing = true;
             // Set the starting coordinates from the offset of the canvas
             lastX = e.offsetX * ratix;
@@ -142,7 +142,7 @@ export default function Mosaic() {
         });
 
         // 2. When mouse is moving
-        canvas.addEventListener('mousemove', (e) => {
+        canvas.addEventListener('pointermove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
 
             if (e.offsetX*ratix < width && e.offsetY*ratiy < height) {
@@ -165,13 +165,13 @@ export default function Mosaic() {
         })
 
         // 3. When mouse button is released
-        window.addEventListener('mouseup', () => {
+        window.addEventListener('pointerup', () => {
             ctx.lineWidth = 0
             isDrawing = false;
         });
 
         // 4. Stop drawing if mouse leaves the canvas area entirely
-        canvas.addEventListener('mouseleave', () => {
+        canvas.addEventListener('pointerleave', () => {
             isDrawing = false;
 
         });
@@ -197,7 +197,7 @@ export default function Mosaic() {
         const ratiy = height / (350 * R2)
 
 
-        canvas.addEventListener('mousedown', (e) => {
+        canvas.addEventListener('pointerdown', (e) => {
             isDrawing = true;
             // Set the starting coordinates from the offset of the canvas
             lastX = e.offsetX*ratix;
@@ -210,7 +210,7 @@ export default function Mosaic() {
         });
 
         // 2. When mouse is moving
-        canvas.addEventListener('mousemove', (e) => {
+        canvas.addEventListener('pointermove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
 
             if (e.offsetX*ratix < width && e.offsetY*ratiy< height) {
@@ -261,7 +261,7 @@ export default function Mosaic() {
         });
 
         // 4. Stop drawing if mouse leaves the canvas area entirely
-        canvas.addEventListener('mouseleave', () => {
+        canvas.addEventListener('pointerleave', () => {
             isDrawing = false;
 
         });
@@ -303,7 +303,7 @@ export default function Mosaic() {
         let dx = 0
         let dy = 0
         // 1. When mouse button is pressed down
-        canvas.addEventListener('mousedown', (e) => {
+        canvas.addEventListener('pointerdown', (e) => {
             isDrawing = true;
             // Set the starting coordinates from the offset of the canvas
             lastX = e.offsetX;
@@ -317,7 +317,7 @@ export default function Mosaic() {
         });
 
         // 2. When mouse is moving
-        canvas.addEventListener('mousemove', (e) => {
+        canvas.addEventListener('pointermove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
 
             if (e.offsetX*ratix < width && e.offsetY*ratiy < height) {
@@ -378,7 +378,7 @@ export default function Mosaic() {
         })
 
         // 3. When mouse button is released
-        window.addEventListener('mouseup', () => {
+        window.addEventListener('pointerup', () => {
             ctx.lineWidth = 0
             isDrawing = false;
             if (imageUrl) {
@@ -388,7 +388,7 @@ export default function Mosaic() {
         });
 
         // 4. Stop drawing if mouse leaves the canvas area entirely
-        canvas.addEventListener('mouseleave', () => {
+        canvas.addEventListener('pointerleave', () => {
             isDrawing = false;
 
 

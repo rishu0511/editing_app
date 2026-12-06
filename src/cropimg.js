@@ -179,7 +179,7 @@ export default function Cropimg(props) {
         const ctx = myPics.getContext("2d");
         const ratix = width / (350 / R1)
         const ratiy = height / (350 * R2)
-        myPics.addEventListener("mousedown", (e) => {
+        myPics.addEventListener("pointerdown", (e) => {
             // Get mouse position relative to contextcanvas
             const rect = myPics.getBoundingClientRect();
             const mouseX = e.clientX - rect.left;
@@ -194,7 +194,7 @@ export default function Cropimg(props) {
                 istoprectline = true;
             }
         });
-        myPics.addEventListener("mousemove", (e) => {
+        myPics.addEventListener("pointermove", (e) => {
             const y1 = Y1.current
             if (istoprectline) {
                 const lines = topline.current
@@ -226,7 +226,7 @@ export default function Cropimg(props) {
                 }
             }
         });
-        window.addEventListener("mouseup", (e) => {
+        window.addEventListener("pointerup", (e) => {
             if (istoprectline) {
                 istoprectline = false;
             }

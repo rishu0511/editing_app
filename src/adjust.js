@@ -244,14 +244,14 @@ export default function Adjust() {
     var imgh = (imageElement.current).height
     const ratios = imgw / imgh
     if (imgw > imgh) {
-      if (imgw < 350) {
-        imgw = 350
-        imgh = 350 / ratios
+      if (imgw < 1000) {
+        imgw = 1000
+        imgh = 1000 / ratios
       }
     } else if (imgw < imgh) {
-      if (imgh < 350) {
-        imgw = 350 * ratios
-        imgh = 350
+      if (imgh < 1000) {
+        imgw = 1000 * ratios
+        imgh = 1000
       }
     }
     // Wait for the sprite sheet to load
@@ -343,7 +343,7 @@ export default function Adjust() {
         <div ><label id="label">Temperature</label><button onClick={Save}>save</button></div>
         <input type="range" class="slider" min="1" max="200" value={thermal} onChange={handlerange4} step="1"></input>
       </div>
-      <canvas id="ICC" ref={canvasRef} width={350} height={350} />
+      <canvas id="ICC" ref={canvasRef} width={1000} height={1000} />
     </div>
   )
 }

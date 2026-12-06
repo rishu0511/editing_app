@@ -102,7 +102,7 @@ const Mainimg = (props) => {
     ctx.stroke()
   }; 
   return <div class="cropdiv">
-    <canvas id="ICC" ref={canvasRef} width={350} height={350} />
+    <canvas id="ICC" ref={canvasRef} width={1000} height={1000} />
   </div>
 }
 export default Mainimg;

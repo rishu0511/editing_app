@@ -122,7 +122,7 @@ export default function Stickers() {
         const ratix = width / (350 / R1)
         const ratiy = height / (350 * R2)
         // 1. When mouse button is pressed down
-        canvas.addEventListener('mousedown', (e) => {
+        canvas.addEventListener('pointerdown', (e) => {
             isDrawing = true;
 
             // Set the starting coordinates from the offset of the canvas
@@ -131,7 +131,7 @@ export default function Stickers() {
         });
 
         // 2. When mouse is moving
-        canvas.addEventListener('mousemove', (e) => {
+        canvas.addEventListener('pointermove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
             if (e.offsetX < width && e.offsetY < height) {
                 if (stopb.current === true) {
@@ -146,13 +146,13 @@ export default function Stickers() {
         })
 
         // 3. When mouse button is released
-        window.addEventListener('mouseup', () => {
+        window.addEventListener('pointerup', () => {
             ctx.lineWidth = 0
             isDrawing = false;
         });
 
         // 4. Stop drawing if mouse leaves the canvas area entirely
-        canvas.addEventListener('mouseleave', () => {
+        canvas.addEventListener('pointerleave', () => {
             isDrawing = false;
         });
     }
@@ -270,7 +270,7 @@ export default function Stickers() {
         ctx.fillRect(textx.current, texty.current, 35, 35);
         const ratix = width / (350 / R1)
         const ratiy = height / (350 * R2)
-        canvas.addEventListener('click', function (event) {
+        canvas.addEventListener('pointerdown', function (event) {
             console.log(textheight.current)
             // Calculate click coordinates relative to the canvas bounding box
             const rect = canvas.getBoundingClientRect();
@@ -289,7 +289,7 @@ export default function Stickers() {
                     let lastY = 0
                     stopt.current = true
                     // 1. When mouse button is pressed down
-                    canvas.addEventListener('mousedown', (e) => {
+                    canvas.addEventListener('pointerdown', (e) => {
                         isDrawing = true;
                         // Set the starting coordinates from the offset of the canvas
                         lastX = e.offsetX*ratix;
@@ -297,7 +297,7 @@ export default function Stickers() {
                     });
 
                     // 2. When mouse is moving
-                    canvas.addEventListener('mousemove', (e) => {
+                    canvas.addEventListener('pointermove', (e) => {
                         if (!isDrawing) return; // Stop the function if the user isn't clicking
                         const inputtarr = textarr.current
                         const textMetric = ctx.measureText(inputtext);
@@ -316,7 +316,7 @@ export default function Stickers() {
                     })
 
                     // 3. When mouse button is released
-                    window.addEventListener('mouseup', () => {
+                    window.addEventListener('pointerup', () => {
                         ctx.lineWidth = 0
 
                         isDrawing = false;
@@ -324,7 +324,7 @@ export default function Stickers() {
                     });
 
                     // 4. Stop drawing if mouse leaves the canvas area entirely
-                    canvas.addEventListener('mouseleave', () => {
+                    canvas.addEventListener('pointerleave', () => {
                         isDrawing = false;
                     });
                 }
