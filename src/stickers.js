@@ -4,16 +4,16 @@ import { useSelector, useDispatch } from "react-redux";
 import { setNewBitmapSource } from "./features/auth/imageitem";;
 export default function Stickers() {
     const canvasRef = useRef(null);
-    const dispatch=useDispatch()
+    const dispatch = useDispatch()
     const imageSrc = useSelector(state => state.newitem.entities.imageUrl);
     const imageSrcUrl = useSelector(state => state.newitem.entities.imagesrcurl);
     const imageElement = useRef(null);
     const [height, setheight] = useState(0)
     const [width, setwidth] = useState(0)
     const [ratio, setratio] = useState(0)
-    const [brush, setbrush] = useState(5)
+    const [brush, setbrush] = useState(15)
     const [brushclr, setcolor] = useState('')
-    const [inputr, setinputr] = useState(15)
+    const [inputr, setinputr] = useState(35)
     const [inputdeg, setideg] = useState(180)
     const deg = useRef(180)
     const [inputclr, seticolor] = useState('')
@@ -35,6 +35,8 @@ export default function Stickers() {
         x: 0,
         y: 0
     })
+    const [R1, setr1] = useState(0)
+    const [R2, setr2] = useState(0)
     useEffect(() => {
         let isCurrent = true;
         let activeBitmap = null;
@@ -77,6 +79,8 @@ export default function Stickers() {
                 ctx.drawImage(imageElement.current, 0, 0, canvas.height / r1, canvas.height * r2);
                 setwidth(canvas.height / r1);
                 setheight(canvas.height * r2)
+                setr1(r1)
+                setr2(r2)
                 setratio(ratio)
 
 
@@ -115,13 +119,15 @@ export default function Stickers() {
         }       // Line thickness
         ctx.lineCap = 'round';       // Makes the strokes smooth and rounded
         ctx.lineJoin = 'round';      // Smoothes corners where lines meet
-
+        const ratix = width / (350 / R1)
+        const ratiy = height / (350 * R2)
         // 1. When mouse button is pressed down
         canvas.addEventListener('mousedown', (e) => {
             isDrawing = true;
+
             // Set the starting coordinates from the offset of the canvas
-            lastX = e.offsetX;
-            lastY = e.offsetY;
+            lastX = e.offsetX * ratix;
+            lastY = e.offsetY * ratiy;
         });
 
         // 2. When mouse is moving
@@ -131,10 +137,10 @@ export default function Stickers() {
                 if (stopb.current === true) {
                     ctx.beginPath();
                     ctx.moveTo(lastX, lastY);       // Start the path from the last recorded point
-                    ctx.lineTo(e.offsetX, e.offsetY); // Draw a line to the current mouse position
+                    ctx.lineTo(e.offsetX * ratix, e.offsetY * ratiy); // Draw a line to the current mouse position
                     ctx.stroke();
-                    lastX = e.offsetX;
-                    lastY = e.offsetY
+                    lastX = e.offsetX * ratix;
+                    lastY = e.offsetY * ratiy
                 };
             }
         })
@@ -248,7 +254,7 @@ export default function Stickers() {
         })
     }
     function handlerangei(event) {
-        if(!imageSrcUrl) return
+        if (!imageSrcUrl) return
         setinputr(event.target.value)
         filltext(inputclr, event.target.value, inputtext)
         mover.current = event.target.value
@@ -261,16 +267,19 @@ export default function Stickers() {
     function handleimove() {
         const canvas = document.getElementById("ICC")
         const ctx = canvas.getContext("2d")
-        ctx.fillRect(textx.current, texty.current, 15, 15);
+        ctx.fillRect(textx.current, texty.current, 35, 35);
+        const ratix = width / (350 / R1)
+        const ratiy = height / (350 * R2)
         canvas.addEventListener('click', function (event) {
             console.log(textheight.current)
             // Calculate click coordinates relative to the canvas bounding box
             const rect = canvas.getBoundingClientRect();
-            const clickX = event.clientX - rect.left;
-            const clickY = event.clientY - rect.top;
+            const clickX = (event.clientX - rect.left);
+            const clickY = (event.clientY - rect.top);
+
             // 3. Hit testing: Check if the click is inside the shape bound
-            if (clickX > textx.current && clickX < textx.current + 15) {
-                if (clickY > texty.current && clickY < texty.current + 15) {
+            if (clickX*ratix > textx.current && clickX*ratix < textx.current + 35) {
+                if (clickY*ratiy > texty.current && clickY*ratiy < texty.current + 35) {
                     const canvas = document.getElementById('ICC');
                     const ctx = canvas.getContext('2d');
                     canvas.style.cursor = 'crosshair'
@@ -283,8 +292,8 @@ export default function Stickers() {
                     canvas.addEventListener('mousedown', (e) => {
                         isDrawing = true;
                         // Set the starting coordinates from the offset of the canvas
-                        lastX = e.offsetX;
-                        lastY = e.offsetY;
+                        lastX = e.offsetX*ratix;
+                        lastY = e.offsetY*ratiy;
                     });
 
                     // 2. When mouse is moving
@@ -295,10 +304,10 @@ export default function Stickers() {
                         const textratio = (textMetric.width) / (inputtext.length);
 
                         if (stopt.current === true) {
-                            filltext(inputclr, mover.current, movet.current, lastX, lastY)     // Start the path from the last recorded point
-                            filltext(inputclr, mover.current, movet.current, e.offsetX, e.offsetY)
-                            lastX = e.offsetX;
-                            lastY = e.offsetY;
+                            filltext(inputclr, inputr, movet.current, lastX, lastY)     // Start the path from the last recorded point
+                            filltext(inputclr,inputr, movet.current, e.offsetX*ratix, e.offsetY*ratiy)
+                            lastX = e.offsetX*ratix;
+                            lastY = e.offsetY*ratiy;
                         }
 
 
@@ -325,7 +334,7 @@ export default function Stickers() {
         });
     }
     function handlerangedeg(event) {
-        if(!imageSrcUrl) return
+        if (!imageSrcUrl) return
         setideg(event.target.value)
         stopb.current = false
         const canvas = document.getElementById("ICC")
@@ -385,14 +394,14 @@ export default function Stickers() {
         var imgh = (imageElement.current).height
         const ratios = imgw / imgh
         if (imgw > imgh) {
-            if (imgw < 350) {
-                imgw = 350
-                imgh = 350 / ratios
+            if (imgw < 1000) {
+                imgw = 1000
+                imgh = 1000 / ratios
             }
         } else if (imgw < imgh) {
-            if (imgh < 350) {
-                imgw = 350 * ratios
-                imgh = 350
+            if (imgh < 1000) {
+                imgw = 1000 * ratios
+                imgh = 1000
             }
         }
         // Wait for the sprite sheet to load
@@ -418,7 +427,7 @@ export default function Stickers() {
                         const ctxx = Canvas.getContext("2d")
                         Canvas.width = width
                         Canvas.height = height
-                        imgh=height
+                        imgh = height
                         ctxx.drawImage(sprites[0], 0, 0, imgw, imgh);
                         Canvas.toBlob((blob) => {
                             // Create an object URL from the canvas blob
@@ -453,7 +462,7 @@ export default function Stickers() {
         tempCanvas.height = sh;
 
         const tempCtx = tempCanvas.getContext('2d');
-       
+
         // 2. Draw the specific rectangular portion from the source canvas
         tempCtx.drawImage(
             sourceCanvas,
@@ -477,7 +486,7 @@ export default function Stickers() {
                     </div>
                     <div>
                         <label class="brushlabel">Brush size</label>
-                        <input type="range" id="slider" min="1" max="10" value={brush} onChange={handlerangeb} step="1"></input>
+                        <input type="range" id="slider" min="5" max="30" value={brush} onChange={handlerangeb} step="1"></input>
                     </div>
                 </div>
                 <div id="seconddiv">
@@ -488,7 +497,7 @@ export default function Stickers() {
                     </div>
                     <div>
                         <label class="brushlabel">Text size</label>
-                        <input type="range" id="slider" min="10" max="70" value={inputr} onChange={handlerangei} step="1"></input>
+                        <input type="range" id="slider" min="10" max="100" value={inputr} onChange={handlerangei} step="1"></input>
                     </div>
                     <input
                         type="text"
@@ -503,7 +512,7 @@ export default function Stickers() {
                     <button onClick={Save}>Save</button>
                 </div>
             </div>
-            <canvas id="ICC" ref={canvasRef} width={350} height={350} />
+            <canvas id="ICC" ref={canvasRef} width={1000} height={1000} />
         </div>
     )
 }

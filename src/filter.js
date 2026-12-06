@@ -321,14 +321,14 @@ export default function Filters() {
         var imgh = (imageElement.current).height
         const ratios = imgw / imgh
         if (imgw > imgh) {
-            if (imgw < 350) {
-                imgw = 350
-                imgh = 350 / ratios
+            if (imgw < 1000) {
+                imgw = 1000
+                imgh = 1000 / ratios
             }
         } else if (imgw < imgh) {
-            if (imgh < 350) {
-                imgw = 350 * ratios
-                imgh = 350
+            if (imgh < 1000) {
+                imgw = 1000 * ratios
+                imgh = 1000
             }
         }
         // Wait for the sprite sheet to load
@@ -419,7 +419,7 @@ export default function Filters() {
                 <button value={"nordic"} onClick={handleF}>Nordic</button>
                 <button onClick={Save}>Save</button>
             </div>
-            <canvas id="ICC" ref={canvasRef} width={350} height={350} />
+            <canvas id="ICC" ref={canvasRef} width={1000} height={1000} />
         </div>
     )
 }

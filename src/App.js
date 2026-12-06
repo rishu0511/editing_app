@@ -7,7 +7,7 @@ import Stickers from './stickers';
 import Mosaic from './mosaic';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { readFile, setNewBitmapSource } from "./features/auth/imageitem";;
+import { setNewBitmapSource } from "./features/auth/imageitem";;
 
 const urll = state => state.newitem.entities
 function App() {

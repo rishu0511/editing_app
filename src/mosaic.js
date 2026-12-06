@@ -18,18 +18,20 @@ export default function Mosaic() {
         x: 0,
         y: 0
     })
-    const [inputesize, setesize] = useState(10)
-    const [inputmsize, setmsize] = useState(10)
-    const [inputblur, setblur] = useState(10)
+    const [inputesize, setesize] = useState(20)
+    const [inputmsize, setmsize] = useState(20)
+    const [inputblur, setblur] = useState(20)
     const stope = useRef(false)
     const stopm = useRef(false)
     const stops = useRef(false)
-    const [inputsline, setsline] = useState(1)
+    const [inputsline, setsline] = useState(10)
     const [inputclr, setclr] = useState('black')
     const stcolor = useRef("black")
     const linewid = useRef(1)
     const heights = useRef(0)
     const widths = useRef(0)
+    const [R1, setr1] = useState(0)
+    const [R2, setr2] = useState(0)
     useEffect(() => {
         const imge = new Image();
         imge.src = imageSrcUrl;
@@ -81,6 +83,8 @@ export default function Mosaic() {
                 ctx.drawImage(imageElement.current, 0, 0, canvas.height / r1, canvas.height * r2);
                 setwidth(canvas.height / r1);
                 setheight(canvas.height * r2)
+                setr1(r1)
+                setr2(r2)
                 setratio(ratio)
 
 
@@ -122,24 +126,26 @@ export default function Mosaic() {
         ctx.lineCap = 'round';       // Makes the strokes smooth and rounded
         ctx.lineJoin = 'round';      // Smoothes corners where lines meet
         const ecor = erasecor.current
+        const ratix = width / (350 / R1)
+        const ratiy = height / (350 * R2)
         // 1. When mouse button is pressed down
         canvas.addEventListener('mousedown', (e) => {
             isDrawing = true;
             // Set the starting coordinates from the offset of the canvas
-            lastX = e.offsetX;
-            lastY = e.offsetY;
+            lastX = e.offsetX * ratix;
+            lastY = e.offsetY * ratiy;
             const bounding = canvas.getBoundingClientRect();
             const X = e.clientX - bounding.left;
             const Y = e.clientY - bounding.top;
-            ecor.x = X
-            ecor.y = Y
+            ecor.x = X * ratix
+            ecor.y = Y * ratiy
         });
 
         // 2. When mouse is moving
         canvas.addEventListener('mousemove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
 
-            if (e.offsetX < width && e.offsetY < height) {
+            if (e.offsetX*ratix < width && e.offsetY*ratiy < height) {
                 if (stope.current === true) {
                     const pixel = ctx.getImageData(ecor.x, ecor.y, 1, 1);
                     const data = pixel.data;
@@ -148,10 +154,10 @@ export default function Mosaic() {
                     ctx.strokeStyle = rgbColor;
                     ctx.beginPath();
                     ctx.moveTo(lastX, lastY);       // Start the path from the last recorded point
-                    ctx.lineTo(e.offsetX, e.offsetY); // Draw a line to the current mouse position
+                    ctx.lineTo(e.offsetX * ratix, e.offsetY * ratiy); // Draw a line to the current mouse position
                     ctx.stroke();
-                    lastX = e.offsetX;
-                    lastY = e.offsetY
+                    lastX = e.offsetX * ratix;
+                    lastY = e.offsetY * ratiy
 
                 }
 
@@ -187,32 +193,34 @@ export default function Mosaic() {
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         const ecor = erasecor.current
+        const ratix = width / (350 / R1)
+        const ratiy = height / (350 * R2)
 
 
         canvas.addEventListener('mousedown', (e) => {
             isDrawing = true;
             // Set the starting coordinates from the offset of the canvas
-            lastX = e.offsetX;
-            lastY = e.offsetY;
+            lastX = e.offsetX*ratix;
+            lastY = e.offsetY*ratiy;
             const bounding = canvas.getBoundingClientRect();
             const X = e.clientX - bounding.left;
             const Y = e.clientY - bounding.top;
-            ecor.x = X
-            ecor.y = Y
+            ecor.x = X*ratix
+            ecor.y = Y*ratiy
         });
 
         // 2. When mouse is moving
         canvas.addEventListener('mousemove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
 
-            if (e.offsetX < width && e.offsetY < height) {
+            if (e.offsetX*ratix < width && e.offsetY*ratiy< height) {
                 if (stopm.current === true) {
-                    lastX = e.offsetX;
-                    lastY = e.offsetY
+                    lastX = e.offsetX*ratix;
+                    lastY = e.offsetY*ratiy
                     ctx.save();
                     ctx.beginPath();
                     if (size) {
-                        ctx.arc(e.offsetX, e.offsetY, size, 0, Math.PI * 2);
+                        ctx.arc(e.offsetX*ratix, e.offsetY*ratiy, size, 0, Math.PI * 2);
                     }
                     ctx.clip();
                     var blurAmoun = "10px"
@@ -280,13 +288,14 @@ export default function Mosaic() {
         let lastY = 0;
 
         // Configure the brush style
-        stope.current=false
-        stopm.current=false
+        stope.current = false
+        stopm.current = false
         stops.current = true
         ctx.lineWidth = linewid.current;
 
 
-
+        const ratix = width / (350 / R1)
+        const ratiy = height / (350 * R2)
 
         // Line thickness
         ctx.lineCap = 'round';       // Makes the strokes smooth and rounded
@@ -302,8 +311,8 @@ export default function Mosaic() {
             const bounding = canvas.getBoundingClientRect();
             const X = e.clientX - bounding.left;
             const Y = e.clientY - bounding.top;
-            dx = X
-            dy = Y
+            dx = X*ratix
+            dy = Y*ratiy
 
         });
 
@@ -311,12 +320,12 @@ export default function Mosaic() {
         canvas.addEventListener('mousemove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
 
-            if (e.offsetX < width && e.offsetY < height) {
+            if (e.offsetX*ratix < width && e.offsetY*ratiy < height) {
                 if (stops.current === true) {
-                    let cx = (dx + e.offsetX) / 2
-                    let cy = (dy + e.offsetY) / 2
-                    let xp = Math.pow(e.offsetX - dx, 2)
-                    let yp = Math.pow(e.offsetY - dy, 2)
+                    let cx = (dx + e.offsetX*ratix) / 2
+                    let cy = (dy + e.offsetY*ratiy) / 2
+                    let xp = Math.pow(e.offsetX*ratix- dx, 2)
+                    let yp = Math.pow(e.offsetY*ratiy - dy, 2)
                     let sqt = Math.sqrt(xp + yp)
                     ctx.beginPath();
 
@@ -327,7 +336,7 @@ export default function Mosaic() {
                             }
                         }
                     } else if (shape === "box") {
-                        ctx.rect(dx, dy, e.offsetX - dx - 5, e.offsetY - dy - 5)
+                        ctx.rect(dx, dy, e.offsetX*ratix - dx - 5, e.offsetY*ratiy - dy - 5)
                     } else if (shape === "pentagon") {
                         if (cx + sqt / 2 < width - 5) {
                             if (cy + sqt / 2 < height - 5) {
@@ -345,8 +354,8 @@ export default function Mosaic() {
                     } else if (shape === "line") {
                         if (e.offsetX < width - 5) {
                             if (e.offsetY < height - 5) {
-                                ctx.moveTo(dx,dy)
-                                ctx.lineTo(e.offsetX,e.offsetY)
+                                ctx.moveTo(dx, dy)
+                                ctx.lineTo(e.offsetX*ratix, e.offsetY*ratiy)
                             }
                         }
 
@@ -437,14 +446,14 @@ export default function Mosaic() {
         var imgh = (imageElement.current).height
         const ratios = imgw / imgh
         if (imgw > imgh) {
-            if (imgw < 350) {
-                imgw = 350
-                imgh = 350 / ratios
+            if (imgw < 1000) {
+                imgw = 1000
+                imgh = 1000 / ratios
             }
         } else if (imgw < imgh) {
-            if (imgh < 350) {
-                imgw = 350 * ratios
-                imgh = 350
+            if (imgh < 1000) {
+                imgw = 1000 * ratios
+                imgh = 1000
             }
         }
         // Wait for the sprite sheet to load
@@ -534,7 +543,7 @@ export default function Mosaic() {
                     <button onClick={handleerase}>Erase</button>
                     <div>
                         <label class="brushlabel">Erase Size</label>
-                        <input type="range" id="slider" min="0" max="20" value={inputesize} onChange={handleeraserange} step="1"></input>
+                        <input type="range" id="slider" min="0" max="40" value={inputesize} onChange={handleeraserange} step="1"></input>
                     </div>
                     <button onClick={handleSave}>Save</button>
                 </div>
@@ -542,7 +551,7 @@ export default function Mosaic() {
                     <button onClick={handlemos}>Mosaic</button>
                     <div>
                         <label class="brushlabel">Brush Size</label>
-                        <input type="range" id="slider" min="0" max="20" value={inputmsize} onChange={handlemosrange} step="1"></input>
+                        <input type="range" id="slider" min="0" max="40" value={inputmsize} onChange={handlemosrange} step="1"></input>
                     </div>
                     <div>
                         <label class="brushlabel">Blur amount</label>
@@ -561,7 +570,7 @@ export default function Mosaic() {
                     </div>
                     <div>
                         <label class="brushlabel">Line width</label>
-                        <input type="range" id="slider" min="1" max="20" value={inputsline} onChange={handleslinerange} step="1"></input>
+                        <input type="range" id="slider" min="1" max="40" value={inputsline} onChange={handleslinerange} step="1"></input>
                     </div>
                     <div>
                         <label class="brushlabel">Colorpicker</label>
@@ -572,7 +581,7 @@ export default function Mosaic() {
                 </div>
 
             </div>
-            <canvas id="ICC" ref={canvasRef} width={350} height={350} />
+            <canvas id="ICC" ref={canvasRef} width={1000} height={1000} />
 
         </div>
     )

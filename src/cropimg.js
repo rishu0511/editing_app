@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { addurl, setNewBitmapSource } from "./features/auth/imageitem";
+import { setNewBitmapSource } from "./features/auth/imageitem";
 export default function Cropimg(props) {
     const canvasRef = useRef(null);
     const imageSrc = useSelector(state => state.newitem.entities.imageUrl);
@@ -26,7 +26,8 @@ export default function Cropimg(props) {
         y3: 0,
         y4: 0
     })
-
+    const [R1, setr1] = useState(0)
+    const [R2, setr2] = useState(0)
     useEffect(() => {
         let isCurrent = true;
         let activeBitmap = null;
@@ -70,6 +71,8 @@ export default function Cropimg(props) {
                 cropphoto(ctx, canvas.height / r1, canvas.height * r2, ratio);
                 setwidth(canvas.height / r1);
                 setheight(canvas.height * r2)
+                setr1(r1)
+                setr2(r2)
                 setratio(ratio)
                 var rr1 = 0
                 if (ratio < 1) {
@@ -81,6 +84,7 @@ export default function Cropimg(props) {
                 }
                 let y1 = 3
                 let y2 = 3
+                
                 let y3 = canvas.height * r2 - rr1
                 let y4 = canvas.height * r2 - rr1
                 let x1 = 3
@@ -154,7 +158,7 @@ export default function Cropimg(props) {
         }
         let toplineobj = { X1: reccor.x1, X2: reccor.x2, Y1: reccor.y1, Y2: reccor.y2, X3: reccor.x3, X4: reccor.x4, Y3: reccor.y3, Y4: reccor.y4 }
         topline.current = toplineobj
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 8;
         ctx.beginPath()
         ctx.moveTo(reccor.x1, reccor.y1)
         ctx.lineTo(reccor.x2, reccor.y2);
@@ -173,6 +177,8 @@ export default function Cropimg(props) {
         let istoprectline = false;
         const myPics = document.getElementById(event.target.id);
         const ctx = myPics.getContext("2d");
+        const ratix = width / (350 / R1)
+        const ratiy = height / (350 * R2)
         myPics.addEventListener("mousedown", (e) => {
             // Get mouse position relative to contextcanvas
             const rect = myPics.getBoundingClientRect();
@@ -180,10 +186,11 @@ export default function Cropimg(props) {
             const mouseY = e.clientY - rect.top;
             // Re-draw the path (important for isPointInStroke)
             ctx.beginPath();
+
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            ctx.lineWidth = 4;
-            if (ctx.isPointInStroke(mouseX, mouseY)) {
+            ctx.lineWidth = 8;
+            if (ctx.isPointInStroke(mouseX*ratix, mouseY*ratiy)) {
                 istoprectline = true;
             }
         });
@@ -191,19 +198,19 @@ export default function Cropimg(props) {
             const y1 = Y1.current
             if (istoprectline) {
                 const lines = topline.current
-                ctx.clearRect(0, 0, 350, 350)
+                ctx.clearRect(0, 0, 1000, 1000)
                 let y = 0
                 if (topline.current.Y2 < height - 5) {
                     if (chline === "H1" || chline === "H2") {
                         if (Math.abs(lines.Y1 - lines.Y4) > 40) {
-                            y = e.offsetY
+                            y = e.offsetY*ratiy
                         } else {
                             chline = "null" + chline
                         }
                     }
                     if (chline === "V1" || chline === "V2") {
                         if (Math.abs(lines.X1 - lines.X2) > 40) {
-                            y = e.offsetX
+                            y = e.offsetX*ratix
                         } else {
                             chline = "null" + chline
                         }
@@ -234,7 +241,7 @@ export default function Cropimg(props) {
     }
 
     const handlecut = useCallback(() => {
-        if(!imageSrcUrl) return
+        if (!imageSrcUrl) return
         setrect({
             x1: 0,
             x2: 0,
@@ -253,12 +260,12 @@ export default function Cropimg(props) {
         // Parameters: sourceImage, sx, sy, sWidth, sHeight, dx, dy, dWidth, dHeigh
         let unitmlt = 0
         if ((imageElement.current).width >= (imageElement.current).height) {
-            unitmlt = (imageElement.current).width / 350
+            unitmlt = (imageElement.current).width / 1000
         } else if ((imageElement.current).width < (imageElement.current).height) {
-            unitmlt = (imageElement.current).height / 350
+            unitmlt = (imageElement.current).height / 1000
         }
-        const wid = (imageElement.current).width / 350
-        const heigh = (imageElement.current).height / 350
+        const wid = (imageElement.current).width / 1000
+        const heigh = (imageElement.current).height / 1000
         const imgw = unitmlt * (recline.X2) - unitmlt * (recline.X1)
         const imgh = unitmlt * (recline.Y3) - unitmlt * (recline.Y2)
         const canvas = document.getElementById("ICC"),
@@ -277,11 +284,11 @@ export default function Cropimg(props) {
                 let hi = sprites[0].height
                 let rati = wi / hi
                 if (wi > hi) {
-                    wi = 350
-                    hi = 350 / rati
+                    wi = 1000
+                    hi = 1000 / rati
                 } else if (hi > wi) {
-                    hi = 350
-                    wi = 350 * rati
+                    hi = 1000
+                    wi = 1000 * rati
                 }
                 Canvas.width = wi
                 Canvas.height = hi
@@ -317,6 +324,6 @@ export default function Cropimg(props) {
             <button onClick={handlecrop}>Crop</button>
             <button onClick={handlecut}>Cut</button>
         </div>
-        <canvas id="ICC" onClick={Handleclick} ref={canvasRef} width={350} height={350} />
+        <canvas id="ICC" onClick={Handleclick} ref={canvasRef} width={1000} height={1000} />
     </div>
 }
