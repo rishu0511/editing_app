@@ -92,15 +92,15 @@ export default function Cropimg(props) {
                 } else {
                     rr1 = 0
                 }
-                let y1 = 3
-                let y2 = 3
+                let y1 = 8
+                let y2 = 8
 
                 let y3 = canvas.height * r2 - rr1
                 let y4 = canvas.height * r2 - rr1
-                let x1 = 3
-                let x2 = canvas.height / r1 + rr1 - 3
-                let x3 = canvas.height / r1 + rr1 - 3
-                let x4 = 3
+                let x1 = 8
+                let x2 = canvas.height / r1 + rr1 
+                let x3 = canvas.height / r1 + rr1
+                let x4 = 8
                 setrect({
                     x1: x1,
                     x2: x2,
@@ -168,7 +168,7 @@ export default function Cropimg(props) {
         }
         let toplineobj = { X1: reccor.x1, X2: reccor.x2, Y1: reccor.y1, Y2: reccor.y2, X3: reccor.x3, X4: reccor.x4, Y3: reccor.y3, Y4: reccor.y4 }
         topline.current = toplineobj
-        ctx.lineWidth = 8;
+        ctx.lineWidth = 20;
         ctx.beginPath()
         ctx.moveTo(reccor.x1, reccor.y1)
         ctx.lineTo(reccor.x2, reccor.y2);
@@ -199,7 +199,7 @@ export default function Cropimg(props) {
 
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            ctx.lineWidth = 8;
+            ctx.lineWidth = 20;
             if (ctx.isPointInStroke(mouseX * ratix, mouseY * ratiy)) {
                 istoprectline = true;
             }
