@@ -97,10 +97,10 @@ export default function Cropimg(props) {
 
                 let y3 = canvas.height * r2 - rr1
                 let y4 = canvas.height * r2 - rr1
-                let x1 = 8
-                let x2 = canvas.height / r1 + rr1 
-                let x3 = canvas.height / r1 + rr1
-                let x4 = 8
+                let x1 = 15
+                let x2 = canvas.height / r1 + rr1-5
+                let x3 = canvas.height / r1 + rr1-5
+                let x4 = 15             
                 setrect({
                     x1: x1,
                     x2: x2,
