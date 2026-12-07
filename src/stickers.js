@@ -37,6 +37,19 @@ export default function Stickers() {
     })
     const [R1, setr1] = useState(0)
     const [R2, setr2] = useState(0)
+
+    useEffect(() => {
+        if (!imageSrcUrl) return;
+        const canvas = document.getElementById('ICC');
+        canvas.addEventListener('wheel', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+    })
+
+
     useEffect(() => {
         let isCurrent = true;
         let activeBitmap = null;
@@ -278,8 +291,8 @@ export default function Stickers() {
             const clickY = (event.clientY - rect.top);
 
             // 3. Hit testing: Check if the click is inside the shape bound
-            if (clickX*ratix > textx.current && clickX*ratix < textx.current + 35) {
-                if (clickY*ratiy > texty.current && clickY*ratiy < texty.current + 35) {
+            if (clickX * ratix > textx.current && clickX * ratix < textx.current + 35) {
+                if (clickY * ratiy > texty.current && clickY * ratiy < texty.current + 35) {
                     const canvas = document.getElementById('ICC');
                     const ctx = canvas.getContext('2d');
                     canvas.style.cursor = 'crosshair'
@@ -292,8 +305,8 @@ export default function Stickers() {
                     canvas.addEventListener('pointerdown', (e) => {
                         isDrawing = true;
                         // Set the starting coordinates from the offset of the canvas
-                        lastX = e.offsetX*ratix;
-                        lastY = e.offsetY*ratiy;
+                        lastX = e.offsetX * ratix;
+                        lastY = e.offsetY * ratiy;
                     });
 
                     // 2. When mouse is moving
@@ -305,9 +318,9 @@ export default function Stickers() {
 
                         if (stopt.current === true) {
                             filltext(inputclr, inputr, movet.current, lastX, lastY)     // Start the path from the last recorded point
-                            filltext(inputclr,inputr, movet.current, e.offsetX*ratix, e.offsetY*ratiy)
-                            lastX = e.offsetX*ratix;
-                            lastY = e.offsetY*ratiy;
+                            filltext(inputclr, inputr, movet.current, e.offsetX * ratix, e.offsetY * ratiy)
+                            lastX = e.offsetX * ratix;
+                            lastY = e.offsetY * ratiy;
                         }
 
 

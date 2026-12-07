@@ -29,6 +29,16 @@ export default function Cropimg(props) {
     const [R1, setr1] = useState(0)
     const [R2, setr2] = useState(0)
     useEffect(() => {
+        if (!imageSrcUrl ) return;
+        const canvas = document.getElementById('ICC');
+        canvas.addEventListener('wheel', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+    })
+    useEffect(() => {
         let isCurrent = true;
         let activeBitmap = null;
 
@@ -84,7 +94,7 @@ export default function Cropimg(props) {
                 }
                 let y1 = 3
                 let y2 = 3
-                
+
                 let y3 = canvas.height * r2 - rr1
                 let y4 = canvas.height * r2 - rr1
                 let x1 = 3
@@ -190,7 +200,7 @@ export default function Cropimg(props) {
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
             ctx.lineWidth = 8;
-            if (ctx.isPointInStroke(mouseX*ratix, mouseY*ratiy)) {
+            if (ctx.isPointInStroke(mouseX * ratix, mouseY * ratiy)) {
                 istoprectline = true;
             }
         });
@@ -203,14 +213,14 @@ export default function Cropimg(props) {
                 if (topline.current.Y2 < height - 5) {
                     if (chline === "H1" || chline === "H2") {
                         if (Math.abs(lines.Y1 - lines.Y4) > 40) {
-                            y = e.offsetY*ratiy
+                            y = e.offsetY * ratiy
                         } else {
                             chline = "null" + chline
                         }
                     }
                     if (chline === "V1" || chline === "V2") {
                         if (Math.abs(lines.X1 - lines.X2) > 40) {
-                            y = e.offsetX*ratix
+                            y = e.offsetX * ratix
                         } else {
                             chline = "null" + chline
                         }

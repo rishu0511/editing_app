@@ -32,6 +32,17 @@ export default function Mosaic() {
     const widths = useRef(0)
     const [R1, setr1] = useState(0)
     const [R2, setr2] = useState(0)
+
+    useEffect(() => {
+        if (!imageSrcUrl) return;
+        const canvas = document.getElementById('ICC');
+        canvas.addEventListener('wheel', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+    })
     useEffect(() => {
         const imge = new Image();
         imge.src = imageSrcUrl;
@@ -145,7 +156,7 @@ export default function Mosaic() {
         canvas.addEventListener('pointermove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
 
-            if (e.offsetX*ratix < width && e.offsetY*ratiy < height) {
+            if (e.offsetX * ratix < width && e.offsetY * ratiy < height) {
                 if (stope.current === true) {
                     const pixel = ctx.getImageData(ecor.x, ecor.y, 1, 1);
                     const data = pixel.data;
@@ -200,27 +211,27 @@ export default function Mosaic() {
         canvas.addEventListener('pointerdown', (e) => {
             isDrawing = true;
             // Set the starting coordinates from the offset of the canvas
-            lastX = e.offsetX*ratix;
-            lastY = e.offsetY*ratiy;
+            lastX = e.offsetX * ratix;
+            lastY = e.offsetY * ratiy;
             const bounding = canvas.getBoundingClientRect();
             const X = e.clientX - bounding.left;
             const Y = e.clientY - bounding.top;
-            ecor.x = X*ratix
-            ecor.y = Y*ratiy
+            ecor.x = X * ratix
+            ecor.y = Y * ratiy
         });
 
         // 2. When mouse is moving
         canvas.addEventListener('pointermove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
 
-            if (e.offsetX*ratix < width && e.offsetY*ratiy< height) {
+            if (e.offsetX * ratix < width && e.offsetY * ratiy < height) {
                 if (stopm.current === true) {
-                    lastX = e.offsetX*ratix;
-                    lastY = e.offsetY*ratiy
+                    lastX = e.offsetX * ratix;
+                    lastY = e.offsetY * ratiy
                     ctx.save();
                     ctx.beginPath();
                     if (size) {
-                        ctx.arc(e.offsetX*ratix, e.offsetY*ratiy, size, 0, Math.PI * 2);
+                        ctx.arc(e.offsetX * ratix, e.offsetY * ratiy, size, 0, Math.PI * 2);
                     }
                     ctx.clip();
                     var blurAmoun = "10px"
@@ -311,8 +322,8 @@ export default function Mosaic() {
             const bounding = canvas.getBoundingClientRect();
             const X = e.clientX - bounding.left;
             const Y = e.clientY - bounding.top;
-            dx = X*ratix
-            dy = Y*ratiy
+            dx = X * ratix
+            dy = Y * ratiy
 
         });
 
@@ -320,12 +331,12 @@ export default function Mosaic() {
         canvas.addEventListener('pointermove', (e) => {
             if (!isDrawing) return; // Stop the function if the user isn't clicking
 
-            if (e.offsetX*ratix < width && e.offsetY*ratiy < height) {
+            if (e.offsetX * ratix < width && e.offsetY * ratiy < height) {
                 if (stops.current === true) {
-                    let cx = (dx + e.offsetX*ratix) / 2
-                    let cy = (dy + e.offsetY*ratiy) / 2
-                    let xp = Math.pow(e.offsetX*ratix- dx, 2)
-                    let yp = Math.pow(e.offsetY*ratiy - dy, 2)
+                    let cx = (dx + e.offsetX * ratix) / 2
+                    let cy = (dy + e.offsetY * ratiy) / 2
+                    let xp = Math.pow(e.offsetX * ratix - dx, 2)
+                    let yp = Math.pow(e.offsetY * ratiy - dy, 2)
                     let sqt = Math.sqrt(xp + yp)
                     ctx.beginPath();
 
@@ -336,7 +347,7 @@ export default function Mosaic() {
                             }
                         }
                     } else if (shape === "box") {
-                        ctx.rect(dx, dy, e.offsetX*ratix - dx - 5, e.offsetY*ratiy - dy - 5)
+                        ctx.rect(dx, dy, e.offsetX * ratix - dx - 5, e.offsetY * ratiy - dy - 5)
                     } else if (shape === "pentagon") {
                         if (cx + sqt / 2 < width - 5) {
                             if (cy + sqt / 2 < height - 5) {
@@ -355,7 +366,7 @@ export default function Mosaic() {
                         if (e.offsetX < width - 5) {
                             if (e.offsetY < height - 5) {
                                 ctx.moveTo(dx, dy)
-                                ctx.lineTo(e.offsetX*ratix, e.offsetY*ratiy)
+                                ctx.lineTo(e.offsetX * ratix, e.offsetY * ratiy)
                             }
                         }
 
